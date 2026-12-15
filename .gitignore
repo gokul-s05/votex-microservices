@@ -29,3 +29,11 @@ Thumbs.db
 votingdb-backup.sql
 
 k8s/local/secret.yaml
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+test-results.xml
