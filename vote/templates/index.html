@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VoteX | Developer Showdown</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">
+            ◈ Vote<span>X</span>
+        </a>
+
+        <div class="service-status">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="service-status">Checking service...</span>
+        </div>
+    </nav>
+
+    <main class="main-container">
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                THE DEVELOPER SHOWDOWN
+            </div>
+
+            <h1>
+                Two languages.<br>
+                <span class="gradient-text">One choice.</span>
+            </h1>
+
+            <span class="version-badge">Version 2.0</span>
+
+            <p>
+                Every vote counts. Choose your favourite
+                programming language and join the showdown.
+            </p>
+
+        </section>
+
+        <section class="voting-grid">
+
+            <!-- Python Card -->
+
+            <article class="vote-card python-card">
+
+                <div class="card-label">OPTION 01</div>
+
+                <div class="logo-container python-logo">
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                        alt="Python logo">
+                </div>
+
+                <h2>Python</h2>
+
+                <p class="tagline">
+                    Simple. Powerful. Versatile.
+                </p>
+
+                <p class="description">
+                    From artificial intelligence to automation,
+                    build more with less code.
+                </p>
+
+                <div class="tags">
+                    <span>AI / ML</span>
+                    <span>Automation</span>
+                    <span>DevOps</span>
+                </div>
+
+                <button
+                    class="vote-btn python-btn"
+                    onclick="submitVote('python')">
+                    Vote for Python
+                    <span>→</span>
+                </button>
+
+            </article>
+
+            <!-- Java Card -->
+
+            <article class="vote-card java-card">
+
+                <div class="card-label">OPTION 02</div>
+
+                <div class="logo-container java-logo">
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                        alt="Java logo">
+                </div>
+
+                <h2>Java</h2>
+
+                <p class="tagline">
+                    Reliable. Scalable. Robust.
+                </p>
+
+                <p class="description">
+                    Power enterprise applications with
+                    performance and platform independence.
+                </p>
+
+                <div class="tags">
+                    <span>Enterprise</span>
+                    <span>Backend</span>
+                    <span>Android</span>
+                </div>
+
+                <button
+                    class="vote-btn java-btn"
+                    onclick="submitVote('java')">
+                    Vote for Java
+                    <span>→</span>
+                </button>
+
+            </article>
+
+        </section>
+
+        <div id="message"
+             class="message"
+             role="status"
+             aria-live="polite">
+            Select your favourite language to cast a vote.
+        </div>
+
+        <section class="architecture">
+
+            <p class="section-label">
+                POWERED BY MICROSERVICES
+            </p>
+
+            <div class="tech-stack">
+                <span>Flask</span>
+                <span>Redis</span>
+                <span>PostgreSQL</span>
+                <span>Docker</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            VoteX © 2026 |
+            Cloud-Native DevOps Project
+        </p>
+    </footer>
+
+    <script>
+
+        async function checkService() {
+
+            const status =
+                document.getElementById("service-status");
+
+            const dot =
+                document.getElementById("status-dot");
+
+            try {
+
+                const response = await fetch("/ready", {
+                    cache: "no-store"
+                });
+
+                if (response.ok) {
+                    status.textContent = "Service Online";
+                    dot.className = "status-dot online";
+                } else {
+                    status.textContent = "Service Not Ready";
+                    dot.className = "status-dot offline";
+                }
+
+            } catch (error) {
+
+                status.textContent = "Service Offline";
+                dot.className = "status-dot offline";
+
+            }
+        }
+
+
+        async function submitVote(choice) {
+
+            const message =
+                document.getElementById("message");
+
+            const buttons =
+                document.querySelectorAll(".vote-btn");
+
+            buttons.forEach(button => {
+                button.disabled = true;
+            });
+
+            message.className = "message loading";
+            message.textContent = "Submitting your vote...";
+
+            try {
+
+                const response = await fetch("/vote", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
+                    },
+
+                    body: new URLSearchParams({
+                        vote: choice
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+
+                    message.className = "message success";
+
+                    const language =
+                        choice === "python" ? "Python" : "Java";
+
+                    message.textContent =
+                        "✓ Your vote for " + language +
+                        " has been accepted!";
+
+                } else {
+
+                    message.className = "message error";
+
+                    message.textContent =
+                        data.error || "Unable to submit vote.";
+
+                }
+
+            } catch (error) {
+
+                message.className = "message error";
+
+                message.textContent =
+                    "Unable to connect. Please try again.";
+
+            } finally {
+
+                buttons.forEach(button => {
+                    button.disabled = false;
+                });
+
+                checkService();
+            }
+        }
+
+        checkService();
+
+        setInterval(checkService, 10000);
+
+    </script>
+
+</body>
+</html>

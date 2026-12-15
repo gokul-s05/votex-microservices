@@ -1,0 +1,31 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Testing cache
+.pytest_cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+votingdb-backup.sql
+
+k8s/local/secret.yaml

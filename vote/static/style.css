@@ -1,0 +1,480 @@
+/* Global configuration */
+
+:root {
+    --background: #090e1b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text-primary);
+
+    background:
+        radial-gradient(
+            ellipse at 0% 0%,
+            #172d50 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            #312050 0%,
+            transparent 45%
+        ),
+        var(--background);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Navigation bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 6%;
+
+    border-bottom: 1px solid var(--border);
+
+    background: rgba(9, 14, 27, 0.5);
+    backdrop-filter: blur(20px);
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+    text-decoration: none;
+}
+
+.brand span {
+    color: #818cf8;
+}
+
+.service-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #eab308;
+}
+
+.status-dot.online {
+    background: #22c55e;
+    box-shadow: 0 0 12px #22c55e;
+    animation: pulse 2s infinite;
+}
+
+.status-dot.offline {
+    background: #ef4444;
+    box-shadow: 0 0 12px #ef4444;
+}
+
+
+/* Main container */
+
+.main-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 45px 25px;
+    flex: 1;
+}
+
+
+/* Hero section */
+
+.hero {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.1);
+
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 30px;
+
+    padding: 8px 16px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin: 22px 0;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        90deg,
+        #60a5fa,
+        #818cf8,
+        #c084fc
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 550px;
+    margin: auto;
+
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* Voting cards */
+
+.voting-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.vote-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(20px);
+
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.vote-card:hover {
+    transform: translateY(-7px);
+}
+
+.python-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 15px 50px #2563eb20;
+}
+
+.java-card:hover {
+    border-color: #f97316;
+    box-shadow: 0 15px 50px #ea580c20;
+}
+
+.card-label {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #64748b;
+}
+
+
+/* Programming language logos */
+
+.logo-container {
+    width: 110px;
+    height: 110px;
+
+    margin: 15px auto 22px;
+    border-radius: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.python-logo {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.java-logo {
+    background: rgba(249, 115, 22, 0.1);
+}
+
+.logo-container img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.vote-card:hover img {
+    transform: scale(1.12);
+}
+
+.vote-card h2 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    font-size: 14px;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.description {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 18px 0;
+}
+
+
+/* Technology tags */
+
+.tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.tags span {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+
+/* Voting buttons */
+
+.vote-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 16px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.python-btn {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+    );
+}
+
+.java-btn {
+    background: linear-gradient(
+        135deg,
+        #ea580c,
+        #dc2626
+    );
+}
+
+.vote-btn:hover:not(:disabled) {
+    filter: brightness(1.15);
+    transform: scale(1.02);
+}
+
+.vote-btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.vote-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.vote-btn span {
+    font-size: 20px;
+}
+
+
+/* Voting feedback */
+
+.message {
+    text-align: center;
+    font-size: 14px;
+
+    margin: 25px auto;
+    padding: 15px;
+
+    border-radius: 10px;
+    color: var(--text-secondary);
+}
+
+.message.success {
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+.message.error {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+}
+
+.message.loading {
+    color: #a5b4fc;
+}
+
+
+/* Architecture section */
+
+.architecture {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+}
+
+.section-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.tech-stack {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.tech-stack span {
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* Animations */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .service-status {
+        font-size: 10px;
+    }
+
+    .main-container {
+        padding: 30px 18px;
+    }
+
+    .voting-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .vote-card {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.version-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    margin: 12px 0;
+    border-radius: 20px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}

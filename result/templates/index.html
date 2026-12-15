@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VoteX | Live Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="brand">◈ Vote<span>X</span></div>
+
+        <div class="live-badge">
+            <span id="status-dot" class="dot"></span>
+            <span id="status">Connecting...</span>
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <span class="eyebrow">
+                THE DEVELOPER SHOWDOWN
+            </span>
+
+            <h1>The votes <span>are in.</span></h1>
+
+            <p>
+                Real-time insights into the developer
+                community's favourite programming language.
+            </p>
+
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>TOTAL VOTES</span>
+                <h2 id="total">—</h2>
+                <p>Votes recorded</p>
+            </div>
+
+            <div class="stat-card">
+                <span>LEADING LANGUAGE</span>
+                <h2 id="leader">—</h2>
+                <p>Current leader</p>
+            </div>
+
+            <div class="stat-card">
+                <span>DATABASE STATUS</span>
+                <h2 id="database-status">—</h2>
+                <p>PostgreSQL</p>
+            </div>
+
+        </section>
+
+        <section class="results-panel">
+
+            <div class="panel-header">
+
+                <h2>Voting distribution</h2>
+
+                <span class="refresh-label">
+                    AUTO REFRESH · 3s
+                </span>
+
+            </div>
+
+            <div class="progress-container">
+
+                <div id="python-bar"
+                     class="progress python"></div>
+
+                <div id="java-bar"
+                     class="progress java"></div>
+
+            </div>
+
+            <div class="language-grid">
+
+                <article class="language-card python-card">
+
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                        alt="Python">
+
+                    <h3>Python</h3>
+
+                    <h2 id="python-percentage">—</h2>
+
+                    <p>
+                        <span id="python-count">—</span>
+                        votes
+                    </p>
+
+                </article>
+
+                <article class="language-card java-card">
+
+                    <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                        alt="Java">
+
+                    <h3>Java</h3>
+
+                    <h2 id="java-percentage">—</h2>
+
+                    <p>
+                        <span id="java-count">—</span>
+                        votes
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <div class="bottom-bar">
+
+            <p id="last-updated" role="status">
+                Waiting for results...
+            </p>
+
+            <button id="refresh-btn">
+                ↻ Refresh now
+            </button>
+
+        </div>
+
+        <section class="tech-stack">
+
+            <span>Flask</span>
+            <span>PostgreSQL</span>
+            <span>Redis</span>
+            <span>Docker</span>
+
+        </section>
+
+    </main>
+
+    <footer>
+        VoteX © 2026 | Cloud-Native DevOps Project
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
