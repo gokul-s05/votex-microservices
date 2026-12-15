@@ -8,3 +8,4 @@ resources:
   - secret.yaml
   - vote-service.yaml
   - result-service.yaml
+  - vote-hpa.yaml

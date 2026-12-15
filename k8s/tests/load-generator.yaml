@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vote-load-generator
+  namespace: votex
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vote-load-generator
+  template:
+    metadata:
+      labels:
+        app: vote-load-generator
+    spec:
+      containers:
+        - name: load-generator
+          image: busybox:1.36
+          command:
+            - /bin/sh
+            - -c
+          args:
+            - |
+              while true; do
+                wget -q -T 5 -O /dev/null http://vote:5000/
+              done
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "16Mi"
+            limits:
+              cpu: "200m"
+              memory: "64Mi"
